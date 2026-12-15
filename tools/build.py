@@ -109,79 +109,36 @@ def tag(x, y, s):
 # ---------------------------------------------------------------- drawings
 
 def banner():
-    W, H = 1200, 480
-    b = [f'<defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse">'
-         f'<circle cx="1.5" cy="1.5" r="1.1" fill="{{dot}}"/></pattern></defs>',
-         card(0, 0, W, H, 26), f'<rect x="1" y="1" width="{W-2}" height="{H-2}" rx="25" fill="url(#g)"/>',
-         T(56, 62, "SOSOCHT  /  LILLE, FRANCE", "mono", 13, "ink", ls=2),
-         T(1144, 62, "BUT MARKETING &amp; SALES, UNIVERSITY OF LILLE", "mono", 13, "muted", "end", ls=2),
-         f'<line x1="56" y1="86" x2="1144" y2="86" stroke="{{line}}"/>',
-         T(50, 206, "Sofian", "serif", 132, "ink", ls=-1.5),
-         T(50, 318, 'Chtioui<tspan class="serif" fill="{pink}">.</tspan>', "italic", 132, "ink", ls=-1.5),
-         T(56, 368, "Websites that get seen, tools that save time,", "sans", 21, "muted"),
-         T(56, 396, "and agents with a human kept in the loop.", "sans", 21, "muted"),
-         f'<circle cx="62" cy="436" r="9" fill="{{soft}}"><animate attributeName="r" values="5;11;5" dur="2.6s" repeatCount="indefinite"/></circle>',
-         '<circle cx="62" cy="436" r="4.5" fill="{pink}"/>',
-         T(80, 441, "AVAILABLE MARCH 2027  ·  WEB MARKETING &amp; AI INTERNSHIP  ·  LILLE OR PARIS", "mono", 12.5, "ink", ls=1.6)]
-    # right: the outbound pipeline built at Munity, as described in the CV
-    px, pw = 768, 376
-    b.append(f'<rect x="{px}" y="116" width="{pw}" height="336" rx="18" fill="{{card}}" stroke="{{line}}"/>')
-    b.append(T(px + 24, 150, "B2B OUTBOUND  ·  MUNITY, 2026", "mono", 11.5, "muted", ls=1.6))
-    cx = px + 50
-    b.append(f'<path d="M{cx} 196 V398" stroke="{{ink}}" stroke-opacity=".55" stroke-dasharray="3 4"/>')
-    b.append(f'<circle r="4" fill="{{pink}}"><animateMotion dur="3.2s" repeatCount="indefinite" path="M{cx} 196 V404"/>'
-             f'<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.1;.85;1" dur="3.2s" repeatCount="indefinite"/></circle>')
-    nodes = [("01", "Python scraping", "CLAUDE CODE"), ("02", "Apollo API", ""), ("03", "n8n workflow", "")]
-    for i, (n, label, side) in enumerate(nodes):
-        y = 172 + i * 70
-        b.append(f'<rect x="{px+24}" y="{y}" width="{pw-48}" height="48" rx="12" fill="{{card}}" stroke="{{ink}}" stroke-opacity=".55"/>')
-        b.append(T(px + 42, y + 29.5, n, "mono", 12, "muted", ls=1))
-        b.append(T(px + 74, y + 30, label, "bold", 17, "ink"))
-        if side:
-            b.append(T(px + pw - 40, y + 29.5, side, "mono", 10.5, "muted", "end", ls=1.4))
-    b.append(f'<circle cx="{cx}" cy="412" r="6" fill="{{pink}}"/>')
-    b.append(T(cx + 22, 428, "1,000", "serif", 46, "ink", ls=-.5))
-    b.append(T(cx + 134, 426, "leads in 30 days", "sans", 17, "muted"))
+    W, H = 1200, 360
+    b = [card(0, 0, W, H, 26),
+         T(50, 176, "Sofian Chtioui", "serif", 120, "ink", ls=-1.5),
+         T(56, 236, "Applied AI &amp; Growth Engineering  ·  Workflow &amp; Knowledge", "sans", 24, "muted"),
+         f'<line x1="56" y1="276" x2="1144" y2="276" stroke="{{line}}"/>',
+         T(56, 316, "OPEN TO AN INTERNSHIP  ·  MARCH TO JUNE 2027  ·  LILLE OR PARIS", "mono", 13, "ink", ls=1.8),
+         T(1144, 316, "UNIVERSITY OF LILLE", "mono", 13, "muted", "end", ls=1.8)]
     return W, H, "".join(b)
 
-def bento():
-    W, H = 1200, 660
-    b = [header("[01] WHAT I DO")]
-    cards = [
-        ("WEBSITES", "10+", "", ["websites delivered, up to", "6,000+ products in e-commerce"], ["FRAMER", "SHOPIFY", "NEXT.JS"]),
-        ("AI AUTOMATION", "1,000", "", ["leads in 30 days at Munity,", "prospecting automated with n8n"], ["N8N", "PYTHON", "CLAUDE CODE"]),
-        ("VISIBILITY", "100", "/100", ["SEO score on Lighthouse for the", "agency website I built on Framer"], ["SEO", "GEO", "AEO"]),
-    ]
-    for i, (lab, big, small, lines, tags) in enumerate(cards):
-        x, y, w, h = i * 412, 56, 376, 304
+PROJECTS = [
+    ("E-COMMERCE  ·  2026", "Prêt à Jardiner", ["Store overhaul: 6,000+ products migrated,", "plus a 50-page ERP linking 9 marketplaces"], ["NEXT.JS", "POSTGRESQL", "VERCEL"]),
+    ("INTERNAL TOOL  ·  2026", "Deploy IT", ["Tracks 200+ IT rollouts in retail stores:", "steps, hardware, budget and AI agents"], ["JAVASCRIPT", "POSTGRESQL", "RAG"]),
+    ("HACKATHON  ·  DEC 2026", "Brainfold", ["Built in 32 hours at EuraTechnologies:", "turns SME files into AI-ready data"], ["NEXT.JS", "SUPABASE", "CLAUDE CODE"]),
+    ("COMPETITION  ·  DEC 2026", "Simbound Masters", ["1st of 25 teams from 14 schools in a", "digital marketing business simulation"], ["SEA", "SEO", "EMAILING"]),
+]
+
+def projects():
+    W, H = 1200, 56 + 2 * 268 + 36
+    b = [header("PROJECTS")]
+    for i, (lab, title, lines, tags) in enumerate(PROJECTS):
+        x, y, w, h = (i % 2) * 612, 56 + (i // 2) * 304, 588, 268
         b.append(card(x, y, w, h))
-        b.append(T(x + 26, y + 44, lab, "mono", 12, "muted", ls=2))
-        b.append(T(x + w - 26, y + 44, f"0{i+1}", "mono", 12, "muted", "end", ls=1))
-        num = big + (f'<tspan class="serif" font-size="44" fill="{{muted}}">{small}</tspan>' if small else "")
-        b.append(T(x + 22, y + 164, num, "serif", 108, "ink", ls=-2))
+        b.append(T(x + 28, y + 46, lab, "mono", 12, "muted", ls=2))
+        b.append(T(x + 26, y + 104, esc(title), "serif", 48, "ink", ls=-.6))
         for j, l in enumerate(lines):
-            b.append(T(x + 26, y + 204 + j * 26, l, "sans", 18, "muted"))
-        tx = x + 26
+            b.append(T(x + 28, y + 146 + j * 28, esc(l), "sans", 19, "muted"))
+        tx = x + 28
         for t in tags:
-            s, tw = tag(tx, y + 254, t)
-            b.append(s); tx += tw + 8
-    # method card, with the folder tree it describes
-    y = 396
-    b.append(card(0, y, 782, 264))
-    b.append(T(26, y + 44, "[00] MY METHOD", "mono", 12, "muted", ls=2))
-    b.append(T(24, y + 112, "All my work fits in folders.", "italic", 46, "ink", ls=-.5))
-    for j, l in enumerate(["Markdown files that AI can read: Jake Van Clief's",
-                           "ICM method, applied to my classes, my clients", "and my projects."]):
-        b.append(T(26, y + 158 + j * 26, l, "sans", 18, "muted"))
-    tree = [("vault/", "ink"), ("├─ CLAUDE.md", "pink"), ("├─ classes/", "ink"), ("├─ clients/", "ink"), ("└─ projects/", "ink")]
-    b.append(f'<line x1="530" y1="{y+28}" x2="530" y2="{y+236}" stroke="{{line}}"/>')
-    for j, (l, c) in enumerate(tree):
-        b.append(T(566, y + 78 + j * 36, esc(l), "mono", 17, c))
-    # competition card
-    b.append(card(818, y, 382, 264))
-    b.append(T(844, y + 44, "COMPETITION  ·  DEC. 2026", "mono", 12, "muted", ls=2))
-    b.append(T(838, y + 176, '1<tspan class="italic">st</tspan>', "serif", 120, "pink", ls=-2))
-    b.append(T(844, y + 218, "place at Simbound Masters 2026", "sans", 18, "muted"))
+            s_, tw = tag(tx, y + 214, t)
+            b.append(s_); tx += tw + 8
     return W, H, "".join(b)
 
 def lang_shares(data):
@@ -213,7 +170,7 @@ def weeks(dates):
 def stats(data):
     W, H = 1200, 720
     upd = dt.date.fromisoformat(data["updated"])
-    b = [header("[02] LANGUAGES AND ACTIVITY",
+    b = [header("LANGUAGES AND ACTIVITY",
                 f"{data['repos']} REPOSITORIES, PUBLIC AND PRIVATE  ·  {upd.strftime('%b %d, %Y').upper()}")]
     rows, nlang = lang_shares(data)
     # radar
@@ -291,45 +248,6 @@ def stats(data):
             b.append(T(f"{ax0+i*slot+(slot-bwid)/2:.1f}", base + 22, d.strftime("%b").upper(), "mono", 10.5, "muted", "start", ls=1.4))
     return W, H, "".join(b)
 
-WORK = [
-    ("balls-kingdom", "E-COMMERCE MOCKUP  ·  2026", "Balls Kingdom", "A 300+ product store and its CRM, built with Next.js and Supabase", "NEXT.JS  ·  SUPABASE"),
-    ("villa-lazhar", "SHOWCASE WEBSITE  ·  2026", "Villa Lazhar", "Holiday villa in Djerba, in French, English and Arabic", "VERCEL"),
-    ("munity", "INTERNSHIP  ·  2026", "Munity", "The agency's website on Framer, SEO 100/100 on Lighthouse", "FRAMER"),
-    ("lacoste", "SOCIAL MEDIA AUDIT  ·  2026", "Lacoste", "Enhancing the Social-Media Experience, a 13-slide deck", "GITHUB PAGES"),
-]
-
-def work(slug, label, title, desc, side):
-    W, H = 600, 476
-    img = base64.b64encode((ASSETS / "work" / f"{slug}.jpg").read_bytes()).decode()
-    b = [card(0, 0, W, H, 22),
-         f'<clipPath id="c"><rect x="12" y="12" width="{W-24}" height="336" rx="14"/></clipPath>',
-         f'<image href="data:image/jpeg;base64,{img}" x="12" y="12" width="{W-24}" height="336" preserveAspectRatio="xMidYMid slice" clip-path="url(#c)"/>',
-         f'<rect x="12.5" y="12.5" width="{W-25}" height="335" rx="14" fill="none" stroke="{{line}}"/>',
-         T(28, 384, label, "mono", 11, "muted", ls=1.8),
-         T(W - 28, 384, side, "mono", 11, "muted", "end", ls=1.8),
-         T(26, 424, title, "serif", 36, "ink", ls=-.4),
-         T(28, 452, esc(desc), "sans", 16, "muted")]
-    return W, H, "".join(b)
-
-def section(label):
-    return 1200, 44, header(label)
-
-def contact():
-    W, H = 1200, 196
-    b = [card(0, 0, W, H, 22),
-         T(30, 44, "[04] CONTACT", "mono", 12, "muted", ls=2),
-         T(28, 118, 'Let\'s work <tspan class="italic">together</tspan><tspan fill="{pink}">.</tspan>', "serif", 62, "ink", ls=-1),
-         T(30, 150, "A web marketing and AI internship, a project,", "sans", 19, "muted"),
-         T(30, 176, "a question: write to me, I reply fast.", "sans", 19, "muted"),
-         f'<line x1="760" y1="34" x2="760" y2="162" stroke="{{line}}"/>']
-    facts = [("INTERNSHIP", "MAR 1 TO JUN 5, 2027"), ("WHERE", "LILLE OR PARIS"),
-             ("LANGUAGES", "FR NATIVE · EN B2+ · ES B2"), ("BASED IN", "LILLE, FRANCE")]
-    for i, (k, v) in enumerate(facts):
-        y = 64 + i * 34
-        b.append(T(792, y, k, "mono", 11, "muted", ls=1.6))
-        b.append(T(1170, y, v, "mono", 11.5, "ink", "end", ls=1.2))
-    return W, H, "".join(b)
-
 def pill(label, value):
     w = 406
     b = [f'<rect x=".75" y=".75" width="{w-1.5}" height="54.5" rx="27.25" fill="{{card}}" stroke="{{ink}}" stroke-width="1.5"/>',
@@ -342,12 +260,9 @@ def pill(label, value):
 
 def main():
     data = json.loads(DATA.read_text()) if "--offline" in sys.argv else collect()
-    drawings = {"banner": banner(), "what-i-do": bento(), "languages": stats(data),
-                "selected-work": section("[03] SELECTED WORK"), "contact": contact(),
+    drawings = {"banner": banner(), "projects": projects(), "languages": stats(data),
                 "pill-portfolio": pill("PORTFOLIO", "sofian-chtioui.vercel.app"),
                 "pill-linkedin": pill("LINKEDIN", "in/sofian-chtioui")}
-    for w in WORK:
-        drawings[f"work-{w[0]}"] = work(*w)
     faces = font_faces()
     for name, (W, H, body) in drawings.items():
         for theme, pal in THEMES.items():
