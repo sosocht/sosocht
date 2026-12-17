@@ -119,7 +119,7 @@ def banner():
     return W, H, "".join(b)
 
 PROJECTS = [
-    ("E-COMMERCE  ·  2026", "Prêt à Jardiner", ["Store overhaul: 6,000+ products migrated,", "plus a 50-page ERP linking 9 marketplaces"], ["NEXT.JS", "POSTGRESQL", "VERCEL"]),
+    ("E-COMMERCE  ·  2026", "PAJ", ["Store overhaul: 6,000+ products migrated,", "plus a 50-page ERP linking 9 marketplaces"], ["NEXT.JS", "POSTGRESQL", "VERCEL"]),
     ("INTERNAL TOOL  ·  2026", "Deploy IT", ["Tracks 200+ IT rollouts in retail stores:", "steps, hardware, budget and AI agents"], ["JAVASCRIPT", "POSTGRESQL", "RAG"]),
     ("HACKATHON  ·  DEC 2026", "Brainfold", ["Built in 32 hours at EuraTechnologies:", "turns SME files into AI-ready data"], ["NEXT.JS", "SUPABASE", "CLAUDE CODE"]),
     ("COMPETITION  ·  DEC 2026", "Simbound Masters", ["1st of 25 teams from 14 schools in a", "digital marketing business simulation"], ["SEA", "SEO", "EMAILING"]),
